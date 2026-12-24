@@ -1073,6 +1073,30 @@ footer @media(max-width:980px){
   filter:drop-shadow(0 18px 28px rgba(72,22,83,.3))}
 #proyectos .v-humaria .caption{color:#f2eaf7;opacity:1}
 
+/* ===== Contacto móvil continuo (fix 24 dic) =====
+   En móvil el contacto quedaba separado: texto sobre negro, escena
+   suelta abajo y footer con reflejo difuminado. Ahora móvil usa la
+   misma imagen continua que desktop como fondo de contacto+footer,
+   con velo vertical más fuerte arriba (texto) que se abre hacia la
+   escena y vuelve a oscurecer el agua bajo el footer. */
+@media(max-width:980px){
+  .continuity>.bg img{object-position:72% 0}
+  .continuity>.bg::after{background:
+    linear-gradient(180deg,rgba(15,13,14,.25) 0%,rgba(15,13,14,0) 30%,rgba(15,13,14,.52) 56%,rgba(15,13,14,.8) 66%,rgba(15,13,14,.93) 100%),
+    linear-gradient(90deg,rgba(15,13,14,.92) 0%,rgba(15,13,14,.78) 48%,rgba(15,13,14,.35) 82%,rgba(15,13,14,.12) 100%)}
+}
+@media(max-width:560px){
+  .continuity>.bg{display:block}
+  .continuity>.bg img{object-position:74% 0;transform:scale(1.02)}
+  .continuity>.bg::after{background:
+    linear-gradient(180deg,rgba(15,13,14,.8) 0%,rgba(15,13,14,.6) 24%,rgba(15,13,14,.34) 46%,rgba(15,13,14,.5) 62%,rgba(15,13,14,.85) 82%,rgba(15,13,14,.95) 100%),
+    linear-gradient(90deg,rgba(15,13,14,.55) 0%,rgba(15,13,14,.18) 55%,rgba(15,13,14,0) 85%)}
+  .contact{background:transparent}
+  .contact .bg{display:none}
+  .contact .inner{padding-bottom:4.5rem}
+  footer{background:transparent;overflow:visible}
+  footer::before,footer::after{display:none}
+}
 </style>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-1CLFXMMH88"></script>
@@ -1369,7 +1393,7 @@ footer @media(max-width:980px){
     <picture>
       <source media="(min-width:561px)" srcset="assets/contacto-continuo-640.webp 640w, assets/contacto-continuo-1024.webp 1024w, assets/contacto-continuo-1600.webp 1600w" sizes="100vw" type="image/webp">
       <source media="(min-width:561px)" srcset="assets/contacto-continuo-640.webp 640w, assets/contacto-continuo-1024.webp 1024w, assets/contacto-continuo-1600.webp 1600w" sizes="100vw" type="image/webp">
-      <img src="assets/contacto-1024.webp" srcset="assets/contacto-640.webp 640w, assets/contacto-1024.webp 1024w, assets/contacto-1600.webp 1600w" sizes="100vw" loading="lazy" decoding="async" alt="Un pingüino en lo alto de un iceberg, iluminado, sobre una multitud de pingüinos en la orilla; el iceberg se refleja en el agua que continúa bajo el footer" width="2048" height="2048" loading="lazy" data-parallax="0.03" data-scale="1.06">
+      <img src="assets/contacto-continuo-1024.webp" srcset="assets/contacto-continuo-640.webp 640w, assets/contacto-continuo-1024.webp 1024w, assets/contacto-continuo-1600.webp 1600w" sizes="100vw" loading="lazy" decoding="async" alt="Un pingüino en lo alto de un iceberg, iluminado, sobre una multitud de pingüinos en la orilla; el iceberg se refleja en el agua que continúa bajo el footer" width="2048" height="2048" loading="lazy" data-parallax="0.03" data-scale="1.06">
     </picture>
   </div>
 <section class="contact" id="contacto">
